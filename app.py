@@ -6,6 +6,7 @@ import streamlit as st
 
 import calculations
 import database
+import evaluation
 import model
 import money
 import recommender
@@ -126,6 +127,11 @@ with report:
                                       step=50000, value=s["total"])
         st.metric("Potential savings", rupiah(
             calculations.potential_savings(s["total"], alternative)))
+
+        st.subheader("Your buying tendencies")
+        st.caption("Based on all recorded purchases, not only this month.")
+        for note in evaluation.evaluate(everything):
+            st.write("- " + note)
 
         st.subheader("Purchases")
         st.dataframe(df, hide_index=True)
